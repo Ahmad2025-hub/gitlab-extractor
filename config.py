@@ -1,0 +1,45 @@
+"""
+config.py
+Module for retrieving configuration options for the GitLab timelog extractor.
+Handles CLI arguments and environment variables.
+"""
+import argparse
+import os
+
+def parse_cli_args(args) -> argparse.Namespace:
+    """
+    Parses command-line arguments for the GitLab timelog extractor tool.
+
+    Args:
+        args (list): List of command-line arguments (typically sys.argv[1:]).
+
+    Returns:
+        argparse.Namespace: Parsed arguments with attributes for each CLI option.
+    """
+    p = argparse.ArgumentParser(description='Tool for extracting timelogs from the GitLab GraphQL API.')
+    p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.")
+    p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
+    p.add_argument('-ds', '--start-date', action='store', help="Only query for timelogs issued after specified date.")
+    p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
+    p.add_argument('-g', '--group', action='store', required=True, help="Only query for timelogs related to this group (full path).")
+    return p.parse_args(args)
+
+def get_access_token(args: argparse.Namespace) -> str:
+    """
+    Retrieves the GitLab access token from CLI arguments or environment variable.
+
+    Args:
+        args (argparse.Namespace): Parsed command-line arguments.
+
+    Returns:
+        str: The GitLab personal access token.
+
+    Raises:
+        Exception: If no access token is provided via CLI or environment variable.
+    """
+    if args.access_token:
+        return args.access_token
+    elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
+        return os.environ['GITLAB_EXTRACTOR_TOKEN']
+    else:
+        raise Exception('No personal access token was provided. To query the GitLab GraphQL API this is required!')

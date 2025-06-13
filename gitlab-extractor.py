@@ -3,8 +3,7 @@ from gql.transport.aiohttp import AIOHTTPTransport
 import collections
 import json
 import sys
-import os
-import argparse
+from config import parse_cli_args, get_access_token
 
 def summarize_timelogs_by_issue(data, ignored_ids=[]):
     """
@@ -62,50 +61,7 @@ def summarize_timelogs_by_issue(data, ignored_ids=[]):
 
     return formatted_issue_times, total_time
 
-def parse_cli_args(args) -> argparse.Namespace:
-    """
-    Parses command-line arguments for the GitLab timelog extractor tool.
-
-    Args:
-        args (list): List of command-line arguments (typically sys.argv[1:]).
-
-    Returns:
-        argparse.Namespace: Parsed arguments with attributes for each CLI option.
-    """
-    p = argparse.ArgumentParser(description='Tool for extracting timelogs from the GitLab GraphQL API.')
-    p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.")
-    p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
-    p.add_argument('-ds', '--start-date', action='store', help="Only query for timelogs issued after specified date.")
-    p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
-    p.add_argument('-g', '--group', action='store', required=True, help="Only query for timelogs related to this group (full path).")
-    return p.parse_args(args)
-
-def get_access_token(args: argparse.Namespace) -> str:
-    """
-    Retrieves the GitLab access token from CLI arguments or environment variable.
-
-    Args:
-        args (argparse.Namespace): Parsed command-line arguments.
-
-    Returns:
-        str: The GitLab personal access token.
-
-    Raises:
-        Exception: If no access token is provided via CLI or environment variable.
-    """
-    if args.access_token:
-        return args.access_token
-    elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
-        return os.environ['GITLAB_EXTRACTOR_TOKEN']
-    else:
-        raise Exception('No personal access token was provided. To query the GitLab GraphQL API this is required!')
-
 def main():
-    """
-    Main entry point for the GitLab timelog extractor tool.
-    Parses arguments, queries the GitLab GraphQL API for timelogs, and prints a summary.
-    Handles errors and prints results to stdout.
-    """
     args = parse_cli_args(sys.argv[1:])
 
     try:
