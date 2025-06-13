@@ -3,6 +3,7 @@ from gql.transport.aiohttp import AIOHTTPTransport
 import collections
 import json
 import sys
+import os
 import argparse
 
 def summarize_timelogs_by_issue(data, ignored_ids=[]):
@@ -60,69 +61,81 @@ def summarize_timelogs_by_issue(data, ignored_ids=[]):
 
 def parse_cli_args(args) -> argparse.Namespace:
     p = argparse.ArgumentParser(description='Tool for extracting timelogs from the GitLab GraphQL API.')
-    p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.", required=True)
+    p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.")
     p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
     p.add_argument('-ds', '--start-date', action='store', help="Only query for timelogs issued after specified date.")
     p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
 
     return p.parse_args(args)
 
+def get_access_token(args: argparse.Namespace) -> str:
+    if args.access_token:
+        return args.access_token
+    elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
+        return os.environ['GITLAB_EXTRACTOR_TOKEN']
+    else:
+        raise Exception('No personal access token was provided. To query the GitLab GraphQL API this is required!')
 
 def main():
     args = parse_cli_args(sys.argv[1:])
 
-    transport = AIOHTTPTransport(
-        url="https://gitlab.dit.htwk-leipzig.de/api/graphql",
-        headers={'Authorization': f"Bearer {args.access_token}" },
-        ssl=False
-    )
+    try:
+        access_token = get_access_token(args)
 
-    client = Client(transport=transport, fetch_schema_from_transport=True)
+        transport = AIOHTTPTransport(
+            url="https://gitlab.dit.htwk-leipzig.de/api/graphql",
+            headers={'Authorization': f"Bearer {access_token}" },
+            ssl=False
+        )
 
-    query = gql(
-        """
-        query ($start_date: Time, $end_date: Time, $username: String) {
-          group(fullPath: "projekt2025-h-hauk-betreuungsintelligenz") {
-            timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
-              nodes {
-                user {
-                  name
-                }
-                issue {
-                  title
-                  iid
-                  milestone {
+        client = Client(transport=transport, fetch_schema_from_transport=True)
+
+        query = gql(
+            """
+            query ($start_date: Time, $end_date: Time, $username: String) {
+            group(fullPath: "projekt2025-h-hauk-betreuungsintelligenz") {
+                timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
+                nodes {
+                    user {
+                    name
+                    }
+                    issue {
                     title
-                  }
+                    iid
+                    milestone {
+                        title
+                    }
+                    }
+                    spentAt
+                    timeSpent
+                    note {
+                    body
+                    }
                 }
-                spentAt
-                timeSpent
-                note {
-                  body
                 }
-              }
             }
-          }
+            }
+            """
+        )
+
+        params = {
+            "start_date": args.start_date,
+            "end_date": args.end_date,
+            "username": args.username,
         }
-        """
-    )
 
-    params = {
-        "start_date": args.start_date,
-        "end_date": args.end_date,
-        "username": args.username,
-    }
+        result = client.execute(query, variable_values=params)
+        print(json.dumps(result, indent=2))
+        issues, total_time = summarize_timelogs_by_issue(result, ignored_ids=["150"])
+        for i in issues:
+            print(i)
 
-    result = client.execute(query, variable_values=params)
-    print(json.dumps(result, indent=2))
-    issues, total_time = summarize_timelogs_by_issue(result, ignored_ids=["150"])
-    for i in issues:
-        print(i)
-
-    hours = total_time // 3600
-    minutes = ( total_time - (3600 * hours) ) // 60
-    # remaining seconds are ignored
-    print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
+        hours = total_time // 3600
+        minutes = ( total_time - (3600 * hours) ) // 60
+        # remaining seconds are ignored
+        print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
+    except Exception as inst:
+        print(inst)
 
 
 
