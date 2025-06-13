@@ -65,7 +65,7 @@ def parse_cli_args(args) -> argparse.Namespace:
     p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
     p.add_argument('-ds', '--start-date', action='store', help="Only query for timelogs issued after specified date.")
     p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
-
+    p.add_argument('-g', '--group', action='store', required=True, help="Only query for timelogs related to this group (full path).")
     return p.parse_args(args)
 
 def get_access_token(args: argparse.Namespace) -> str:
@@ -92,8 +92,8 @@ def main():
 
         query = gql(
             """
-            query ($start_date: Time, $end_date: Time, $username: String) {
-            group(fullPath: "projekt2025-h-hauk-betreuungsintelligenz") {
+            query ($group: ID!, $start_date: Time, $end_date: Time, $username: String) {
+            group(fullPath: $group) {
                 timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
                 nodes {
                     user {
@@ -119,6 +119,7 @@ def main():
         )
 
         params = {
+            "group": args.group,
             "start_date": args.start_date,
             "end_date": args.end_date,
             "username": args.username,
