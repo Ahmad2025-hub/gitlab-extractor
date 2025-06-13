@@ -8,13 +8,16 @@ import argparse
 
 def summarize_timelogs_by_issue(data, ignored_ids=[]):
     """
-    Summiert die Zeiteinträge pro Issue auf und gibt sie in einem lesbaren Format aus.
+    Summarizes time logs per issue and returns them in a readable format.
 
     Args:
-        data (dict): Das JSON-Datenobjekt mit den Zeiteinträgen.
+        data (dict): The JSON data object containing the timelogs, as returned by the GitLab GraphQL API.
+        ignored_ids (list, optional): List of issue IDs to ignore in the summary. Defaults to [].
 
     Returns:
-        tuple: Ein Tuple, das eine Liste von formatierten Issue-Zeiten und die Gesamtzeit enthält.
+        tuple: (formatted_issue_times, total_time)
+            formatted_issue_times (list of str): List of formatted strings summarizing time per issue.
+            total_time (int): Total time spent (in seconds) across all issues (excluding ignored IDs).
     """
     issue_times = collections.defaultdict(int)
     total_time_seconds = 0
@@ -60,6 +63,15 @@ def summarize_timelogs_by_issue(data, ignored_ids=[]):
     return formatted_issue_times, total_time
 
 def parse_cli_args(args) -> argparse.Namespace:
+    """
+    Parses command-line arguments for the GitLab timelog extractor tool.
+
+    Args:
+        args (list): List of command-line arguments (typically sys.argv[1:]).
+
+    Returns:
+        argparse.Namespace: Parsed arguments with attributes for each CLI option.
+    """
     p = argparse.ArgumentParser(description='Tool for extracting timelogs from the GitLab GraphQL API.')
     p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.")
     p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
@@ -69,6 +81,18 @@ def parse_cli_args(args) -> argparse.Namespace:
     return p.parse_args(args)
 
 def get_access_token(args: argparse.Namespace) -> str:
+    """
+    Retrieves the GitLab access token from CLI arguments or environment variable.
+
+    Args:
+        args (argparse.Namespace): Parsed command-line arguments.
+
+    Returns:
+        str: The GitLab personal access token.
+
+    Raises:
+        Exception: If no access token is provided via CLI or environment variable.
+    """
     if args.access_token:
         return args.access_token
     elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
@@ -77,6 +101,11 @@ def get_access_token(args: argparse.Namespace) -> str:
         raise Exception('No personal access token was provided. To query the GitLab GraphQL API this is required!')
 
 def main():
+    """
+    Main entry point for the GitLab timelog extractor tool.
+    Parses arguments, queries the GitLab GraphQL API for timelogs, and prints a summary.
+    Handles errors and prints results to stdout.
+    """
     args = parse_cli_args(sys.argv[1:])
 
     try:
