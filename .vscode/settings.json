@@ -1,0 +1,34 @@
+{
+    "workbench.view.alwaysShowHeaderActions": true,
+    "workbench.tree.renderIndentGuides": "none",
+    "[pvs]": {
+        "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}|;:'\",.<>/"
+    },
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/*.???~": true,
+        "**/.pvscontext": true,
+        "**/pvsbin": true,
+        "**/*.jprf": true,
+        "**/*.prf": true,
+        "**/orphaned-proofs.prf": true,
+        "**/*_adt.pvs": false,
+        "**/*.log": false,
+        "**/.vscode": true
+    },
+    "files.readonlyInclude": {
+        "**/*.tccs": true,
+        "**/*.summary": true
+    },
+    "workbench.colorCustomizations": {
+        "titleBar.activeBackground": "#EAC696",
+        "titleBar.border": "#EAC696",
+        "titleBar.activeForeground": "#65451F",
+        "titleBar.inactiveBackground": "#edcfa6",
+        "titleBar.inactiveForeground": "#7c6141"
+    }
+}
