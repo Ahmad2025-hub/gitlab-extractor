@@ -40,7 +40,9 @@ def main():
             )
             reviewers_count = merge_requests.reviewers_count()
             for iid, (count, reviewers) in reviewers_count.items():
-                print(f"Merge Request {iid} has {count} reviewers: {', '.join(reviewers)}")
+                print(f"Merge Request {iid} has {count} reviewers:")
+                for r in reviewers:
+                    print(f"  - {r}")
         else:
             print(f"Unknown API type: {args.api_type}")
             sys.exit(1)
