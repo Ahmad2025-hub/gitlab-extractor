@@ -1,6 +1,7 @@
 from config import parse_cli_args, get_access_token
 from gitlab_api import API
 from timelog import TimelogData
+from merge_request import MergeRequestData
 import sys
 
 
@@ -10,25 +11,42 @@ def main():
     try:
         access_token = get_access_token(args)
         api = API(access_token=access_token)
-        timelogs = TimelogData(api) 
 
-        timelogs.query(
-            group=args.group,
-            start_date=args.start_date,
-            end_date=args.end_date,
-            username=args.username
-        )
+        if args.api_type in ["timelog", "timelogs"]:
+            timelogs = TimelogData(api) 
 
-        timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
-        issues, total_time = timelogs.summarize_by_issue()
+            timelogs.query(
+                group=args.group,
+                start_date=args.start_date,
+                end_date=args.end_date,
+                username=args.username
+            )
 
-        hours = total_time // 3600
-        minutes = ( total_time - (3600 * hours) ) // 60
-        # remaining seconds are ignored
-        print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
+            timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
+            issues, total_time = timelogs.summarize_by_issue()
+
+            hours = total_time // 3600
+            minutes = ( total_time - (3600 * hours) ) // 60
+            # remaining seconds are ignored
+            print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
+        
+        elif args.api_type in ["merge_request", "merge_requests", "mr"]:
+            merge_requests = MergeRequestData(api)
+            merge_requests.query(
+                group=args.group,
+                state="opened",
+                author_username=args.username,
+                draft=args.draft,
+            )
+            reviewers_count = merge_requests.reviewers_count()
+            for iid, (count, reviewers) in reviewers_count.items():
+                print(f"Merge Request {iid} has {count} reviewers: {', '.join(reviewers)}")
+        else:
+            print(f"Unknown API type: {args.api_type}")
+            sys.exit(1)
+
     except Exception as inst:
         print(inst)
-
 
 if __name__ == "__main__":
     main()
