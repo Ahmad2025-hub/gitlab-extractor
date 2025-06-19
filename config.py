@@ -44,4 +44,15 @@ def get_access_token(args: argparse.Namespace) -> str:
     elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
         return os.environ['GITLAB_EXTRACTOR_TOKEN']
     else:
-        raise Exception('No personal access token was provided. To query the GitLab GraphQL API this is required!')
+        raise ConfigError('No personal access token was provided. To query the GitLab GraphQL API this is required!')
+
+class ConfigError(Exception):
+    """
+    Custom exception for configuration errors in the GitLab extractor.
+    """
+    def __init__(self, message):
+        super().__init__(message)
+        self.message = message
+
+    def __str__(self):
+        return f"ConfigError: {self.message}"
