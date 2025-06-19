@@ -1,6 +1,5 @@
 import gitlab_api
 import json
-import collections
 from gql import gql
 
 class TimelogData:
@@ -58,27 +57,21 @@ class TimelogData:
         query = gql(
             """
             query ($group: ID!, $start_date: Time, $end_date: Time, $username: String) {
-            group(fullPath: $group) {
-                timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
-                nodes {
-                    user {
-                    name
-                    }
-                    issue {
-                    title
-                    iid
-                    milestone {
-                        title
-                    }
-                    }
-                    spentAt
-                    timeSpent
-                    note {
-                    body
+                group(fullPath: $group) {
+                    timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
+                        nodes {
+                            user { name }
+                            issue {
+                                title
+                                iid
+                                milestone { title }
+                            }
+                            spentAt
+                            timeSpent
+                            note { body }
+                        }
                     }
                 }
-                }
-            }
             }
             """
         )
@@ -119,7 +112,7 @@ class TimelogData:
                 formatted_issue_times (list of str): List of formatted strings summarizing time per issue.
                 total_time (int): Total time spent (in seconds) across all issues (excluding ignored IDs).
         """
-        issue_times = collections.defaultdict(int)
+        issue_times: dict[str, int] = dict()
         total_time_seconds = 0
 
         for timelog in self.data['group']['timelogs']['nodes']:
@@ -128,7 +121,7 @@ class TimelogData:
 
             if timelog['issue'] and timelog['issue']['iid'] and timelog['issue']['title']:
                 issue_id = timelog['issue']['iid']
-                if issue_id in self.ignored_ids:
+                if issue_id in self.ignored_ids():
                     continue
                 issue_id = f"{issue_id}"
                 issue_times[issue_id] += time_spent

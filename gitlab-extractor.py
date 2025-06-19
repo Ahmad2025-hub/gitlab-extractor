@@ -44,7 +44,10 @@ def main():
                 for r in reviewers:
                     print(f"  - {r}")
         else:
-            print(f"Unknown API type: {args.api_type}")
+            if args.api_type is None:
+                print("No API type specified. Provide one as first positional argument.")
+            else:
+                print(f"Unknown API type: {args.api_type}")
             sys.exit(1)
 
     except Exception as inst:
