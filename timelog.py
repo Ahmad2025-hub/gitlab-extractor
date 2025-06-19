@@ -124,7 +124,10 @@ class TimelogData:
                 if issue_id in self.ignored_ids():
                     continue
                 issue_id = f"{issue_id}"
-                issue_times[issue_id] += time_spent
+                if issue_id not in issue_times:
+                    issue_times[issue_id] = time_spent
+                else:
+                    issue_times[issue_id] += time_spent
             else:
                 # Ignore these timelogs, because they relate to merge requests
                 pass

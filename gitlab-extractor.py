@@ -1,4 +1,4 @@
-from config import parse_cli_args, get_access_token
+from config import parse_cli_args, get_access_token, ConfigError
 from gitlab_api import API
 from timelog import TimelogData
 from merge_request import MergeRequestData
@@ -28,6 +28,8 @@ def main():
             hours = total_time // 3600
             minutes = ( total_time - (3600 * hours) ) // 60
             # remaining seconds are ignored
+            for issue in issues:
+                print(f"{issue}")
             print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
         
         elif args.api_type in ["merge_request", "merge_requests", "mr"]:
@@ -50,8 +52,11 @@ def main():
                 print(f"Unknown API type: {args.api_type}")
             sys.exit(1)
 
+    except ConfigError as conf_err:
+        print(conf_err)
+
     except Exception as inst:
-        print(inst)
+        raise inst
 
 if __name__ == "__main__":
     main()
