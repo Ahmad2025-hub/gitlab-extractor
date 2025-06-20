@@ -31,7 +31,6 @@ class TimelogData:
     Class for encapsulating timelog data and providing methods to summarize it.
     """
     api: gitlab_api.API
-    data: dict
 
     _ignored_ids: list
 
@@ -45,7 +44,9 @@ class TimelogData:
         self.api = api
         self._ignored_ids = []
 
-        if data is not None:
+        if data is None:
+            self.data = {}
+        else:
             self.data = data
 
     def __str__(self):
@@ -80,9 +81,9 @@ class TimelogData:
 
         query = gql(
             """
-            query ($group: ID!, $start_date: Time, $end_date: Time, $username: String) {
+            query ($group: ID!, $start_date: Time, $end_date: Time, $username: String, $after: String) {
                 group(fullPath: $group) {
-                    timelogs (startDate: $start_date, endDate: $end_date, username: $username) {
+                    timelogs (startDate: $start_date, endDate: $end_date, username: $username, after: $after) {
                         nodes {
                             user { name }
                             issue {
@@ -95,19 +96,30 @@ class TimelogData:
                             summary
                             note { body }
                         }
+                        pageInfo {
+                            hasNextPage
+                            endCursor
+                        }
                     }
                 }
             }
             """
         )
+
         params = {
             "group": group,
             "start_date": start_date,
             "end_date": end_date,
             "username": username,
+            "after": None,
         }
         
-        self.data = self.api.client.execute(query, variable_values=params)
+        has_next_page = True
+        while has_next_page:
+            data = self.api.client.execute(query, variable_values=params)
+            has_next_page = data['group']['timelogs']['pageInfo']['hasNextPage']
+            params["after"] = data['group']['timelogs']['pageInfo']['endCursor']
+            self.data |= data
 
         return self
 
