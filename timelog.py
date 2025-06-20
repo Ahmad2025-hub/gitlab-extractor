@@ -17,6 +17,15 @@ class Issue:
     summary: Optional[str]
     time_spent: int
 
+@dataclass
+class Summary:
+    """
+    Class for storing summary data.
+    """
+    summary: str
+    time_spent: int
+    issues: list[Issue]
+
 class TimelogData:
     """
     Class for encapsulating timelog data and providing methods to summarize it.
@@ -84,7 +93,7 @@ class TimelogData:
                             spentAt
                             timeSpent
                             summary
-                            summary { body }
+                            note { body }
                         }
                     }
                 }
@@ -119,13 +128,9 @@ class TimelogData:
         """
         Summarizes time logs per issue and returns them in a readable format.
 
-        Args:
-            data (dict): The JSON data object containing the timelogs, as returned by the GitLab GraphQL API.
-            ignored_ids (list, optional): List of issue IDs to ignore in the summary. Defaults to [].
-
         Returns:
-            tuple: (formatted_issue_times, total_time)
-                formatted_issue_times (list of str): List of formatted strings summarizing time per issue.
+            tuple: (report_lines, total_time)
+                report_lines (list of str): List of formatted strings summarizing time per issue.
                 total_time (int): Total time spent (in seconds) across all issues (excluding ignored IDs).
         """
 
@@ -155,14 +160,82 @@ class TimelogData:
                 # Ignore these timelogs, because they relate to merge requests
                 pass
 
-        formatted_issue_times : list[IssueTimelog] = []
+        report_lines : list[ReportLine] = []
         for iid, issue in issue_times.items():
             time_spent = Time(issue.time_spent)
             percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
-            formatted_issue_times.append(IssueTimelog(iid, time_spent, percentage, issue.summary))
+            report_lines.append(ReportLine(iid, time_spent, percentage, issue.summary))
 
 
-        return formatted_issue_times, total_time
+        return report_lines, total_time
+
+    def summarize_by_summary(self):
+        """
+        Summarizes time logs per summary and returns them in a readable format.
+
+        Returns:
+            tuple: (report_lines, total_time)
+                report_lines (list of str): List of formatted strings summarizing time per summary.
+                total_time (int): Total time spent (in seconds) across all issues (excluding ignored IDs).
+        """
+
+        summary_times: dict[str, Summary] = dict()
+        total_time: float = 0
+
+        for timelog in self.data['group']['timelogs']['nodes']:
+            time_spent = timelog['timeSpent']
+            total_time += time_spent
+
+            if timelog['issue'] and timelog['issue']['iid']:
+                issue_id = timelog['issue']['iid']
+                if issue_id in self.ignored_ids():
+                    continue
+
+                summary = timelog['summary']
+                if summary is None:
+                    summary = ""
+
+                if summary not in summary_times:
+                    summary_times[summary] = Summary(
+                        summary=summary,
+                        time_spent=time_spent,
+                        issues=[ 
+                            Issue(
+                                iid=issue_id,
+                                title=timelog['issue']['title'],
+                                milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
+                                summary=timelog['summary'],
+                                time_spent=time_spent
+                            )]
+                    )
+                else:
+                    summary_times[summary].time_spent += time_spent
+                    summary_times[summary].issues.append(
+                        Issue(
+                            iid=issue_id,
+                            title=timelog['issue']['title'],
+                            milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
+                            summary=timelog['summary'],
+                            time_spent=time_spent)
+                    )
+            else:
+                # Ignore these timelogs, because they relate to merge requests
+                pass
+
+        report_lines : list[ReportLine] = []
+        for summary, data in summary_times.items():
+            if summary == "":
+                for issue in data.issues:
+                    time_spent = Time(issue.time_spent)
+                    percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
+                    report_lines.append(ReportLine([issue.iid], time_spent, percentage, summary))
+            else:
+                time_spent = Time(data.time_spent)
+                percentage = (data.time_spent / total_time) * 100 if total_time > 0 else 0.0
+                report_lines.append(ReportLine([i.iid for i in data.issues], time_spent, percentage, summary))
+
+
+        return report_lines, total_time
 
 
 
@@ -200,32 +273,38 @@ class Time:
         return f"{hours}h {minutes}m {remaining_seconds}s"
 
 
-class IssueTimelog:
+class ReportLine:
     """
     Class for encapsulating a single issue's timelog data.
     """
-    issue_id: str
+    summary: str
+    issue_ids: list[str]
     time_spent: Time
     percentage: float
-    summary: str
 
-    def __init__(self, issue_id: str, time_spent: Time, percentage: float, summary: Optional[str] = None):
+    def __init__(self, issue_ids: list[str], time_spent: Time, percentage: float, summary: Optional[str] = None):
         """
-        Initializes the IssueTimelog with the provided issue ID, time spent, and percentage.
+        Initializes the ReportLine with the provided issue ID, time spent, and percentage.
 
         Args:
             issue_id (str): The ID of the issue.
             time_spent (int): Time spent on the issue in seconds.
             percentage (float): Percentage of total time spent on this issue.
         """
-        self.issue_id = issue_id
+        self.issue_ids = issue_ids
         self.time_spent = time_spent
         self.percentage = percentage
         self.summary = summary if summary else ''
 
     def __str__(self):
         """
-        Returns a string representation of the IssueTimelog object.
+        Returns a string representation of the ReportLine object.
         """
+        output = f"| {self.summary}\n"
+        output += "|"
+        for id in self.issue_ids:
+            output += f" link:{{issues-base}}{id}[#{id}]"
+        output += "\n"
+        output += f"| {self.percentage:.2f}%"
 
-        return f"link:{{issues_base}}{self.issue_id}[#{self.issue_id}] | {self.time_spent} | {self.percentage:.2f}%  | {self.summary}"
+        return output

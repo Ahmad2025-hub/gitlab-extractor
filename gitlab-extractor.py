@@ -23,13 +23,19 @@ def main():
             )
 
             timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
-            issues, total_time = timelogs.summarize_by_issue()
+
+            if args.group_by in ["issue", "issues", "Issue", "Issues"]:
+                report_lines, total_time = timelogs.summarize_by_issue()
+            elif args.group_by in ["summary", "Summary"]:
+                report_lines, total_time = timelogs.summarize_by_summary()
+
+            for rp in report_lines:
+                print(f"{rp}")
+                print()
 
             hours = total_time // 3600
             minutes = ( total_time - (3600 * hours) ) // 60
             # remaining seconds are ignored
-            for issue in issues:
-                print(f"{issue}")
             print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
         
         elif args.api_type in ["merge_request", "merge_requests", "mr"]:

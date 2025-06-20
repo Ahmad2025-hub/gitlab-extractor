@@ -24,6 +24,7 @@ def parse_cli_args(args) -> argparse.Namespace:
     p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
     p.add_argument('-d', '--draft', action='store', help="Only query for merge requests that are draft.")
     p.add_argument('-g', '--group', action='store', required=True, help="Only query for timelogs related to this group (full path).")
+    p.add_argument('-b', '--group-by', action='store', help="Controls how the timelogs are grouped. Possible values: 'issue', 'summary'. Default is 'issue'.", default='issue')
     return p.parse_args(args)
 
 def get_access_token(args: argparse.Namespace) -> str:
