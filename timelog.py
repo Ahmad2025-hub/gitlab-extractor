@@ -119,7 +119,12 @@ class TimelogData:
             data = self.api.client.execute(query, variable_values=params)
             has_next_page = data['group']['timelogs']['pageInfo']['hasNextPage']
             params["after"] = data['group']['timelogs']['pageInfo']['endCursor']
-            self.data |= data
+            if self.data == {}:
+                self.data = data
+                self.data['group']['timelogs']['pageInfo'] = None
+            else:
+                self.data['group']['timelogs']['nodes'] += data['group']['timelogs']['nodes']
+            
 
         return self
 
@@ -176,7 +181,7 @@ class TimelogData:
         for iid, issue in issue_times.items():
             time_spent = Time(issue.time_spent)
             percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
-            report_lines.append(ReportLine(iid, time_spent, percentage, issue.summary))
+            report_lines.append(ReportLine([iid], time_spent, percentage, issue.summary))
 
 
         return report_lines, total_time
