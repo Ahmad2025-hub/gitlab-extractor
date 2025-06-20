@@ -1,6 +1,21 @@
+from dataclasses import dataclass
+from typing import Optional
+
 import gitlab_api
 import json
 from gql import gql
+
+
+@dataclass
+class Issue:
+    """
+    Class for storing issue data.
+    """
+    iid: str
+    title: str
+    milestone: Optional[str]
+    summary: Optional[str]
+    time_spent: int
 
 class TimelogData:
     """
@@ -68,7 +83,8 @@ class TimelogData:
                             }
                             spentAt
                             timeSpent
-                            note { body }
+                            summary
+                            summary { body }
                         }
                     }
                 }
@@ -112,12 +128,13 @@ class TimelogData:
                 formatted_issue_times (list of str): List of formatted strings summarizing time per issue.
                 total_time (int): Total time spent (in seconds) across all issues (excluding ignored IDs).
         """
-        issue_times: dict[str, int] = dict()
-        total_time_seconds = 0
+
+        issue_times: dict[str, Issue] = dict()
+        total_time: float = 0
 
         for timelog in self.data['group']['timelogs']['nodes']:
             time_spent = timelog['timeSpent']
-            total_time_seconds += time_spent
+            total_time += time_spent
 
             if timelog['issue'] and timelog['issue']['iid'] and timelog['issue']['title']:
                 issue_id = timelog['issue']['iid']
@@ -125,19 +142,24 @@ class TimelogData:
                     continue
                 issue_id = f"{issue_id}"
                 if issue_id not in issue_times:
-                    issue_times[issue_id] = time_spent
+                    issue_times[issue_id] = Issue(
+                        iid=issue_id,
+                        title=timelog['issue']['title'],
+                        milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
+                        summary=timelog['summary'],
+                        time_spent=time_spent
+                    )
                 else:
-                    issue_times[issue_id] += time_spent
+                    issue_times[issue_id].time_spent += time_spent
             else:
                 # Ignore these timelogs, because they relate to merge requests
                 pass
 
         formatted_issue_times : list[IssueTimelog] = []
-        total_time: float = sum(issue_times.values())
-        for issue_id, seconds in issue_times.items():
-            time_spent = Time(seconds)
-            percentage = (seconds / total_time) * 100 if total_time > 0 else 0.0
-            formatted_issue_times.append(IssueTimelog(issue_id, time_spent, percentage))
+        for iid, issue in issue_times.items():
+            time_spent = Time(issue.time_spent)
+            percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
+            formatted_issue_times.append(IssueTimelog(iid, time_spent, percentage, issue.summary))
 
 
         return formatted_issue_times, total_time
@@ -185,8 +207,9 @@ class IssueTimelog:
     issue_id: str
     time_spent: Time
     percentage: float
+    summary: str
 
-    def __init__(self, issue_id: str, time_spent: Time, percentage: float):
+    def __init__(self, issue_id: str, time_spent: Time, percentage: float, summary: Optional[str] = None):
         """
         Initializes the IssueTimelog with the provided issue ID, time spent, and percentage.
 
@@ -198,10 +221,11 @@ class IssueTimelog:
         self.issue_id = issue_id
         self.time_spent = time_spent
         self.percentage = percentage
+        self.summary = summary if summary else ''
 
     def __str__(self):
         """
         Returns a string representation of the IssueTimelog object.
         """
 
-        return f"link:{{issues_base}}{self.issue_id}[#{self.issue_id}] | {self.time_spent} | {self.percentage:.2f}%"
+        return f"link:{{issues_base}}{self.issue_id}[#{self.issue_id}] | {self.time_spent} | {self.percentage:.2f}%  | {self.summary}"
