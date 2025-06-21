@@ -13,7 +13,7 @@ def main():
         api = API(access_token=access_token)
 
         if args.api_type in ["timelog", "timelogs"]:
-            timelogs = TimelogData(api) 
+            timelogs = TimelogData(api)
 
             timelogs.query(
                 group=args.group,
@@ -29,15 +29,20 @@ def main():
             elif args.group_by in ["summary", "Summary"]:
                 report_lines, total_time = timelogs.summarize_by_summary()
 
-            for rp in report_lines:
-                print(f"{rp}")
-                print()
-
             hours = total_time // 3600
             minutes = ( total_time - (3600 * hours) ) // 60
             # remaining seconds are ignored
-            print(f"Erfasster Zeitaufwand: {hours}h {minutes}m")
-        
+
+            print(f"Erfasster Zeitaufwand: {hours}h {minutes}m\n")
+
+            print(f'[cols="3*"]')
+            print(f"|===")
+            print(f"|Thema |Issues |Prozentangabe\n")
+
+            print("\n\n".join(str(line) for line in report_lines))
+
+            print(f"|===")
+
         elif args.api_type in ["merge_request", "merge_requests", "mr"]:
             merge_requests = MergeRequestData(api)
             merge_requests.query(
