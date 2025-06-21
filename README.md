@@ -89,7 +89,8 @@ uv run gitlab-extractor.py \
     --group "group_name" \
     --username "username" \
     --start-date 2023-01-01 \
-    --end-date 2023-03-31
+    --end-date 2023-03-31 \
+    timelogs
 ```
 
 Using the `--access-token` argument:
@@ -100,7 +101,8 @@ uv run gitlab-extractor.py \
     --username "username" \
     --start-date 2023-01-01 \
     --end-date 2023-03-31 \
-    --access-token "your_personal_access_token"
+    --access-token "your_personal_access_token" \
+    timelogs
 ```
 
 Replace `your_personal_access_token` and `"group_name"` with your actual token and group name.
