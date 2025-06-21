@@ -54,7 +54,7 @@ class TimelogData:
         Returns a human-readable string representation of the TimelogData object.
         """
         return json.dumps(self.data, indent=2)
-    
+
     def __len__(self):
         """
         Returns the number of timelogs in the data.
@@ -113,7 +113,7 @@ class TimelogData:
             "username": username,
             "after": None,
         }
-        
+
         has_next_page = True
         while has_next_page:
             data = self.api.client.execute(query, variable_values=params)
@@ -124,7 +124,7 @@ class TimelogData:
                 self.data['group']['timelogs']['pageInfo'] = None
             else:
                 self.data['group']['timelogs']['nodes'] += data['group']['timelogs']['nodes']
-            
+
 
         return self
 
@@ -216,7 +216,7 @@ class TimelogData:
                     summary_times[summary] = Summary(
                         summary=summary,
                         time_spent=time_spent,
-                        issues=[ 
+                        issues=[
                             Issue(
                                 iid=issue_id,
                                 title=timelog['issue']['title'],
@@ -295,7 +295,7 @@ class ReportLine:
     Class for encapsulating a single issue's timelog data.
     """
     summary: str
-    issue_ids: list[str]
+    issue_ids: set[str]
     time_spent: Time
     percentage: float
 
@@ -308,7 +308,7 @@ class ReportLine:
             time_spent (int): Time spent on the issue in seconds.
             percentage (float): Percentage of total time spent on this issue.
         """
-        self.issue_ids = issue_ids
+        self.issue_ids = sorted(set(issue_ids))
         self.time_spent = time_spent
         self.percentage = percentage
         self.summary = summary if summary else ''
@@ -317,11 +317,10 @@ class ReportLine:
         """
         Returns a string representation of the ReportLine object.
         """
-        output = f"| {self.summary}\n"
+        output = f"|{self.summary}\n"
         output += "|"
-        for id in self.issue_ids:
-            output += f" link:{{issues-base}}{id}[#{id}]"
+        output += ", ".join([f"link:{{issues-base}}{id}[#{id}]" for id in self.issue_ids])
         output += "\n"
-        output += f"| {self.percentage:.2f}%"
+        output += f"|{self.percentage:.2f}%".replace('.', ',')
 
         return output
