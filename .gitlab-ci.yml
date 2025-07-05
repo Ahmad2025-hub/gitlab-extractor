@@ -1,0 +1,43 @@
+stages:
+  - lint
+
+.base_ruff:
+  stage: lint
+  interruptible: true
+  image:
+    name: ghcr.io/astral-sh/ruff:0.12.2-alpine
+  before_script:
+    - cd $CI_PROJECT_DIR
+    - ruff --version
+
+ruff_check:
+  extends: .base_ruff
+  script:
+    - ruff check --output-format=gitlab > code-quality-report.json
+  artifacts:
+    reports:
+      codequality: $CI_PROJECT_DIR/code-quality-report.json
+
+ruff_format:
+  extends: .base_ruff
+  script:
+    - ruff format --diff
+
+.base_pre-commit:
+  stage: lint
+  interruptible: true
+  image:
+    name: python:3.11
+  before_script:
+    - pip install pre-commit
+    - pre-commit install-hooks
+
+pre-commit_trailing-whitespace:
+  extends: .base_pre-commit
+  script:
+    - pre-commit run trailing-whitespace --all-files
+
+pre-commit_end-of-file-fixer:
+  extends: .base_pre-commit
+  script:
+    - pre-commit run end-of-file-fixer --all-files
