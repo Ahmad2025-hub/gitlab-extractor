@@ -3,8 +3,10 @@ config.py
 Module for retrieving configuration options for the GitLab timelog extractor.
 Handles CLI arguments and environment variables.
 """
+
 import argparse
 import os
+
 
 def parse_cli_args(args) -> argparse.Namespace:
     """
@@ -16,16 +18,59 @@ def parse_cli_args(args) -> argparse.Namespace:
     Returns:
         argparse.Namespace: Parsed arguments with attributes for each CLI option.
     """
-    p = argparse.ArgumentParser(description='Tool for extracting timelogs from the GitLab GraphQL API.')
-    p.add_argument("api_type", metavar="T", nargs='?', action='store', help="GitLab GraphQL type to query, e.g., 'timelog', 'merge_request'.")
-    p.add_argument('-k', '--access-token', action='store', help="Access token for GitLab.")
-    p.add_argument('-u', '--username', action='store', help="Only query for timelogs for this user.")
-    p.add_argument('-ds', '--start-date', action='store', help="Only query for timelogs issued after specified date.")
-    p.add_argument('-de', '--end-date', action='store', help="Only query for timelogs issued before specified date.")
-    p.add_argument('-d', '--draft', action='store', help="Only query for merge requests that are draft.")
-    p.add_argument('-g', '--group', action='store', required=True, help="Only query for timelogs related to this group (full path).")
-    p.add_argument('-b', '--group-by', action='store', help="Controls how the timelogs are grouped. Possible values: 'issue', 'summary'. Default is 'issue'.", default='issue')
+    p = argparse.ArgumentParser(
+        description="Tool for extracting timelogs from the GitLab GraphQL API."
+    )
+    p.add_argument(
+        "api_type",
+        metavar="T",
+        nargs="?",
+        action="store",
+        help="GitLab GraphQL type to query, e.g., 'timelog', 'merge_request'.",
+    )
+    p.add_argument(
+        "-k", "--access-token", action="store", help="Access token for GitLab."
+    )
+    p.add_argument(
+        "-u",
+        "--username",
+        action="store",
+        help="Only query for timelogs for this user.",
+    )
+    p.add_argument(
+        "-ds",
+        "--start-date",
+        action="store",
+        help="Only query for timelogs issued after specified date.",
+    )
+    p.add_argument(
+        "-de",
+        "--end-date",
+        action="store",
+        help="Only query for timelogs issued before specified date.",
+    )
+    p.add_argument(
+        "-d",
+        "--draft",
+        action="store",
+        help="Only query for merge requests that are draft.",
+    )
+    p.add_argument(
+        "-g",
+        "--group",
+        action="store",
+        required=True,
+        help="Only query for timelogs related to this group (full path).",
+    )
+    p.add_argument(
+        "-b",
+        "--group-by",
+        action="store",
+        help="Controls how the timelogs are grouped. Possible values: 'issue', 'summary'. Default is 'issue'.",
+        default="issue",
+    )
     return p.parse_args(args)
+
 
 def get_access_token(args: argparse.Namespace) -> str:
     """
@@ -42,15 +87,19 @@ def get_access_token(args: argparse.Namespace) -> str:
     """
     if args.access_token:
         return args.access_token
-    elif os.environ.get('GITLAB_EXTRACTOR_TOKEN'):
-        return os.environ['GITLAB_EXTRACTOR_TOKEN']
+    elif os.environ.get("GITLAB_EXTRACTOR_TOKEN"):
+        return os.environ["GITLAB_EXTRACTOR_TOKEN"]
     else:
-        raise ConfigError('No personal access token was provided. To query the GitLab GraphQL API this is required!')
+        raise ConfigError(
+            "No personal access token was provided. To query the GitLab GraphQL API this is required!"
+        )
+
 
 class ConfigError(Exception):
     """
     Custom exception for configuration errors in the GitLab extractor.
     """
+
     def __init__(self, message):
         super().__init__(message)
         self.message = message

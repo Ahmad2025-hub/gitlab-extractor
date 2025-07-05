@@ -11,25 +11,30 @@ class Issue:
     """
     Class for storing issue data.
     """
+
     iid: str
     title: str
     milestone: Optional[str]
     summary: Optional[str]
     time_spent: int
 
+
 @dataclass
 class Summary:
     """
     Class for storing summary data.
     """
+
     summary: str
     time_spent: int
     issues: list[Issue]
+
 
 class TimelogData:
     """
     Class for encapsulating timelog data and providing methods to summarize it.
     """
+
     api: gitlab_api.API
 
     _ignored_ids: list
@@ -62,7 +67,7 @@ class TimelogData:
         Returns:
             int: Number of timelogs.
         """
-        return len(self.data['group']['timelogs']['nodes'])
+        return len(self.data["group"]["timelogs"]["nodes"])
 
     def query(self, group, start_date=None, end_date=None, username=None):
         """
@@ -117,14 +122,15 @@ class TimelogData:
         has_next_page = True
         while has_next_page:
             data = self.api.client.execute(query, variable_values=params)
-            has_next_page = data['group']['timelogs']['pageInfo']['hasNextPage']
-            params["after"] = data['group']['timelogs']['pageInfo']['endCursor']
+            has_next_page = data["group"]["timelogs"]["pageInfo"]["hasNextPage"]
+            params["after"] = data["group"]["timelogs"]["pageInfo"]["endCursor"]
             if self.data == {}:
                 self.data = data
-                self.data['group']['timelogs']['pageInfo'] = None
+                self.data["group"]["timelogs"]["pageInfo"] = None
             else:
-                self.data['group']['timelogs']['nodes'] += data['group']['timelogs']['nodes']
-
+                self.data["group"]["timelogs"]["nodes"] += data["group"]["timelogs"][
+                    "nodes"
+                ]
 
         return self
 
@@ -154,22 +160,28 @@ class TimelogData:
         issue_times: dict[str, Issue] = dict()
         total_time: float = 0
 
-        for timelog in self.data['group']['timelogs']['nodes']:
-            time_spent = timelog['timeSpent']
+        for timelog in self.data["group"]["timelogs"]["nodes"]:
+            time_spent = timelog["timeSpent"]
             total_time += time_spent
 
-            if timelog['issue'] and timelog['issue']['iid'] and timelog['issue']['title']:
-                issue_id = timelog['issue']['iid']
+            if (
+                timelog["issue"]
+                and timelog["issue"]["iid"]
+                and timelog["issue"]["title"]
+            ):
+                issue_id = timelog["issue"]["iid"]
                 if issue_id in self.ignored_ids():
                     continue
                 issue_id = f"{issue_id}"
                 if issue_id not in issue_times:
                     issue_times[issue_id] = Issue(
                         iid=issue_id,
-                        title=timelog['issue']['title'],
-                        milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
-                        summary=timelog['summary'],
-                        time_spent=time_spent
+                        title=timelog["issue"]["title"],
+                        milestone=timelog["issue"]["milestone"]["title"]
+                        if timelog["issue"]["milestone"]
+                        else None,
+                        summary=timelog["summary"],
+                        time_spent=time_spent,
                     )
                 else:
                     issue_times[issue_id].time_spent += time_spent
@@ -177,12 +189,15 @@ class TimelogData:
                 # Ignore these timelogs, because they relate to merge requests
                 pass
 
-        report_lines : list[ReportLine] = []
+        report_lines: list[ReportLine] = []
         for iid, issue in issue_times.items():
             time_spent = Time(issue.time_spent)
-            percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
-            report_lines.append(ReportLine([iid], time_spent, percentage, issue.summary))
-
+            percentage = (
+                (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
+            )
+            report_lines.append(
+                ReportLine([iid], time_spent, percentage, issue.summary)
+            )
 
         return report_lines, total_time
 
@@ -199,16 +214,16 @@ class TimelogData:
         summary_times: dict[str, Summary] = dict()
         total_time: float = 0
 
-        for timelog in self.data['group']['timelogs']['nodes']:
-            time_spent = timelog['timeSpent']
+        for timelog in self.data["group"]["timelogs"]["nodes"]:
+            time_spent = timelog["timeSpent"]
             total_time += time_spent
 
-            if timelog['issue'] and timelog['issue']['iid']:
-                issue_id = timelog['issue']['iid']
+            if timelog["issue"] and timelog["issue"]["iid"]:
+                issue_id = timelog["issue"]["iid"]
                 if issue_id in self.ignored_ids():
                     continue
 
-                summary = timelog['summary']
+                summary = timelog["summary"]
                 if summary is None:
                     summary = ""
 
@@ -219,41 +234,55 @@ class TimelogData:
                         issues=[
                             Issue(
                                 iid=issue_id,
-                                title=timelog['issue']['title'],
-                                milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
-                                summary=timelog['summary'],
-                                time_spent=time_spent
-                            )]
+                                title=timelog["issue"]["title"],
+                                milestone=timelog["issue"]["milestone"]["title"]
+                                if timelog["issue"]["milestone"]
+                                else None,
+                                summary=timelog["summary"],
+                                time_spent=time_spent,
+                            )
+                        ],
                     )
                 else:
                     summary_times[summary].time_spent += time_spent
                     summary_times[summary].issues.append(
                         Issue(
                             iid=issue_id,
-                            title=timelog['issue']['title'],
-                            milestone=timelog['issue']['milestone']['title'] if timelog['issue']['milestone'] else None,
-                            summary=timelog['summary'],
-                            time_spent=time_spent)
+                            title=timelog["issue"]["title"],
+                            milestone=timelog["issue"]["milestone"]["title"]
+                            if timelog["issue"]["milestone"]
+                            else None,
+                            summary=timelog["summary"],
+                            time_spent=time_spent,
+                        )
                     )
             else:
                 # Ignore these timelogs, because they relate to merge requests
                 pass
 
-        report_lines : list[ReportLine] = []
+        report_lines: list[ReportLine] = []
         for summary, data in summary_times.items():
             if summary == "":
                 for issue in data.issues:
                     time_spent = Time(issue.time_spent)
-                    percentage = (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
-                    report_lines.append(ReportLine([issue.iid], time_spent, percentage, summary))
+                    percentage = (
+                        (issue.time_spent / total_time) * 100 if total_time > 0 else 0.0
+                    )
+                    report_lines.append(
+                        ReportLine([issue.iid], time_spent, percentage, summary)
+                    )
             else:
                 time_spent = Time(data.time_spent)
-                percentage = (data.time_spent / total_time) * 100 if total_time > 0 else 0.0
-                report_lines.append(ReportLine([i.iid for i in data.issues], time_spent, percentage, summary))
-
+                percentage = (
+                    (data.time_spent / total_time) * 100 if total_time > 0 else 0.0
+                )
+                report_lines.append(
+                    ReportLine(
+                        [i.iid for i in data.issues], time_spent, percentage, summary
+                    )
+                )
 
         return report_lines, total_time
-
 
 
 class Time:
@@ -294,12 +323,19 @@ class ReportLine:
     """
     Class for encapsulating a single issue's timelog data.
     """
+
     summary: str
     issue_ids: set[str]
     time_spent: Time
     percentage: float
 
-    def __init__(self, issue_ids: list[str], time_spent: Time, percentage: float, summary: Optional[str] = None):
+    def __init__(
+        self,
+        issue_ids: list[str],
+        time_spent: Time,
+        percentage: float,
+        summary: Optional[str] = None,
+    ):
         """
         Initializes the ReportLine with the provided issue ID, time spent, and percentage.
 
@@ -311,7 +347,7 @@ class ReportLine:
         self.issue_ids = sorted(set(issue_ids))
         self.time_spent = time_spent
         self.percentage = percentage
-        self.summary = summary if summary else ''
+        self.summary = summary if summary else ""
 
     def __str__(self):
         """
@@ -319,8 +355,10 @@ class ReportLine:
         """
         output = f"|{self.summary}\n"
         output += "|"
-        output += ", ".join([f"link:{{issues-base}}{id}[#{id}]" for id in self.issue_ids])
+        output += ", ".join(
+            [f"link:{{issues-base}}{id}[#{id}]" for id in self.issue_ids]
+        )
         output += "\n"
-        output += f"|{self.percentage:.2f}%".replace('.', ',')
+        output += f"|{self.percentage:.2f}%".replace(".", ",")
 
         return output

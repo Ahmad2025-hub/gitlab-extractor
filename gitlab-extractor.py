@@ -19,7 +19,7 @@ def main():
                 group=args.group,
                 start_date=args.start_date,
                 end_date=args.end_date,
-                username=args.username
+                username=args.username,
             )
 
             timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
@@ -30,18 +30,18 @@ def main():
                 report_lines, total_time = timelogs.summarize_by_summary()
 
             hours = total_time // 3600
-            minutes = ( total_time - (3600 * hours) ) // 60
+            minutes = (total_time - (3600 * hours)) // 60
             # remaining seconds are ignored
 
             print(f"Erfasster Zeitaufwand: {hours}h {minutes}m\n")
 
-            print(f'[cols="3*"]')
-            print(f"|===")
-            print(f"|Thema |Issues |Prozentangabe\n")
+            print('[cols="3*"]')
+            print("|===")
+            print("|Thema |Issues |Prozentangabe\n")
 
             print("\n\n".join(str(line) for line in report_lines))
 
-            print(f"|===")
+            print("|===")
 
         elif args.api_type in ["merge_request", "merge_requests", "mr"]:
             merge_requests = MergeRequestData(api)
@@ -58,7 +58,9 @@ def main():
                     print(f"  - {r}")
         else:
             if args.api_type is None:
-                print("No API type specified. Provide one as first positional argument.")
+                print(
+                    "No API type specified. Provide one as first positional argument."
+                )
             else:
                 print(f"Unknown API type: {args.api_type}")
             sys.exit(1)
@@ -68,6 +70,7 @@ def main():
 
     except Exception as inst:
         raise inst
+
 
 if __name__ == "__main__":
     main()

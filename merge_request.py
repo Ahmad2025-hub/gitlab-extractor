@@ -1,10 +1,12 @@
 import gitlab_api
 from gql import gql
 
+
 class MergeRequestData:
     """
     Class for encapsulating merge request data and providing methods to query it from the GitLab GraphQL API.
     """
+
     api: gitlab_api.API
     data: dict
 
@@ -74,13 +76,17 @@ class MergeRequestData:
         Returns:
             dict: {iid (str): (reviewer_count (int), reviewer_usernames (list[str]))}
         """
-        if not hasattr(self, 'data') or not self.data:
+        if not hasattr(self, "data") or not self.data:
             return {}
         result = {}
-        nodes = self.data.get('group', {}).get('mergeRequests', {}).get('nodes', [])
+        nodes = self.data.get("group", {}).get("mergeRequests", {}).get("nodes", [])
         for mr in nodes:
             reviewers = []
-            if 'reviewers' in mr and 'nodes' in mr['reviewers']:
-                reviewers = [r.get('username') for r in mr['reviewers']['nodes'] if r.get('username')]
-            result[mr.get('iid')] = (mr['reviewers']['count'], reviewers)
+            if "reviewers" in mr and "nodes" in mr["reviewers"]:
+                reviewers = [
+                    r.get("username")
+                    for r in mr["reviewers"]["nodes"]
+                    if r.get("username")
+                ]
+            result[mr.get("iid")] = (mr["reviewers"]["count"], reviewers)
         return result
