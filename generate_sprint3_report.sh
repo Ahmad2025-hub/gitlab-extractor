@@ -1,9 +1,9 @@
 
 # Verifies that the GitLab Personal Access Token is set as an environment variable.
-# 
+#
 # Required:
 #   GITLAB_EXTRACTOR_TOKEN: Token with at least 'read_api' scope.
-# 
+#
 #   Exits the script if the token is not provided.
 
 if [ -z "$GITLAB_EXTRACTOR_TOKEN" ]; then
