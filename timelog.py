@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from typing import Optional
-
+import unicodedata
 import gitlab_api
 import json
 from gql import gql
+
 
 
 @dataclass
@@ -201,6 +202,7 @@ class TimelogData:
 
         return report_lines, total_time
 
+    
     def summarize_by_summary(self):
         """
         Summarizes time logs per summary and returns them in a readable format.
@@ -223,9 +225,19 @@ class TimelogData:
                 if issue_id in self.ignored_ids():
                     continue
 
-                summary = timelog["summary"]
-                if summary is None:
-                    summary = ""
+                raw_summary = timelog.get("summary", "") or ""
+                summary = normalize_summary(raw_summary)
+
+                if not summary:
+                # Try labels first
+                    labels = timelog["issue"].get("labels", [])
+                    summary = extract_topic_from_labels(labels)
+
+                # If still no summary, try title-based topic matching
+                if not summary and timelog["issue"].get("title"):
+                    title = timelog["issue"]["title"]
+                    matched_topic = match_topic_from_title(title)
+                    summary = matched_topic or normalize_summary(title)
 
                 if summary not in summary_times:
                     summary_times[summary] = Summary(
@@ -283,7 +295,57 @@ class TimelogData:
                 )
 
         return report_lines, total_time
+    
+DEFAULT_TOPICS = {
+    "Meetings",
+    "Meeting Vorbereitung",
+    "Meeting Nachbereitung",
+    "Protokolle",
+    "Reviews",
+    "Recherchen",
+    "Organisation",
+    "Planung",
+    "Diskussionen",
+    "Stand-Ups",
+    "Sprint Review",
+    "Sprint Retro",
+    "Verzögerungen",
+    "Konsultationen",
+    "Kommunikation",
+}
 
+def match_topic_from_title(title: str) -> Optional[str]:
+    """
+    Try to match a known topic from issue title.
+    """
+    normalized_title = normalize_summary(title).lower()
+    for topic in DEFAULT_TOPICS:
+        if topic.lower() in normalized_title:
+            return topic
+    return None
+
+def extract_topic_from_labels(labels: list[str]) -> Optional[str]:
+    """
+    Extracts a valid standard topic from labels if available.
+    """
+    for label in labels:
+        if normalize_summary(label) in STANDARD_SUMMARIES:
+            return normalize_summary(label)
+    return None
+
+def normalize_summary(text: str) -> str:
+    """
+    Strips accents, trims, and formats the summary for consistent grouping.
+
+    Args:
+        text (str): Raw summary text.
+
+    Returns:
+        str: Normalized summary.
+    """
+    text = text.strip().title()
+    text = unicodedata.normalize("NFKD", text).encode("ASCII", "ignore").decode("utf-8")
+    return text
 
 class Time:
     """

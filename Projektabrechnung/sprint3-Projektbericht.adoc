@@ -1,0 +1,792 @@
+:issues-base: ../../issues/
+
+= Projektbericht 3. Sprint
+:toc:
+:toc-title:
+
+
+== Jakob Glück (Developer)
+
+Erfasster Zeitaufwand: 17h 45m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Linux Test
+|link:{issues-base}234[#234]
+|0,94%
+
+|Review
+|link:{issues-base}234[#234], link:{issues-base}236[#236], link:{issues-base}238[#238]
+|10,33%
+
+|Docker-Compose Fur Produktivumgebung Sveltekit
+|link:{issues-base}237[#237]
+|11,27%
+
+|Umsetzung Er
+|link:{issues-base}270[#270]
+|5,63%
+
+|Supabase Docu Und Init
+|link:{issues-base}269[#269]
+|33,80%
+
+|Anpassung Neues Er Diagramm
+|link:{issues-base}270[#270]
+|2,82%
+
+|Test Schreiben
+|link:{issues-base}270[#270]
+|5,63%
+
+|Umbauen Nach Absprache Mit Mose
+|link:{issues-base}269[#269]
+|22,54%
+
+|Review Kommentare Umsetzen
+|link:{issues-base}270[#270]
+|1,41%
+
+|Scripts Ausbessern Und Lauffahig Machen
+|link:{issues-base}269[#269]
+|2,82%
+
+|Bug Beheben
+|link:{issues-base}270[#270]
+|2,82%
+|===
+
+
+== Yannick Poitzsch (Developer)
+
+Erfasster Zeitaufwand: 17h 30m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Meetings
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}127[#127], link:{issues-base}128[#128]
+|91,43%
+
+|Meeting Vorbereitung
+|link:{issues-base}124[#124], link:{issues-base}125[#125]
+|7,14%
+
+|Verschlossene Tur
+|link:{issues-base}229[#229]
+|1,43%
+|===
+
+
+== Wanda Silberhorn (Developer)
+
+Erfasster Zeitaufwand: 36h 25m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Start Sveltekit
+|link:{issues-base}234[#234]
+|17,39%
+
+|Deploymentpipeline Fur Sveltekit
+|link:{issues-base}236[#236]
+|4,81%
+
+|Treffen 2025-06-25
+|link:{issues-base}124[#124]
+|9,61%
+
+|Treffen 2025-06-26
+|link:{issues-base}125[#125]
+|7,55%
+
+|Protokoll '2025-06-26' Schreiben
+|link:{issues-base}141[#141]
+|1,37%
+
+|Formular In Der Anwendung Zum Bewerten Der Frage/Antwort-Kombination
+|link:{issues-base}241[#241]
+|12,59%
+
+|Treffen 2025-07-02
+|link:{issues-base}126[#126]
+|2,75%
+
+|Grober Plan Fur Die Umsetzung Des Posters
+|link:{issues-base}276[#276]
+|8,24%
+
+|Technikliste Fur Den Videodreh Erstellen
+|link:{issues-base}281[#281]
+|27,92%
+
+|Konventionen Im Projekt Forcieren Bzw. Kontrollieren
+|link:{issues-base}293[#293]
+|1,37%
+
+|Feinkonzept Fur Videodreh
+|link:{issues-base}282[#282]
+|5,49%
+
+|Protokolle
+|link:{issues-base}297[#297]
+|0,23%
+
+|Labels Exportieren
+|link:{issues-base}257[#257]
+|0,23%
+
+|Pre-Commit Formatierung Jobs Schlagen Fehl
+|link:{issues-base}294[#294]
+|0,46%
+|===
+
+
+== Jonas Schwabe (Developer)
+
+Erfasster Zeitaufwand: 18h 0m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Treffen 2025-06-25
+|link:{issues-base}124[#124]
+|19,44%
+
+|Treffen 2025-06-26
+|link:{issues-base}125[#125]
+|15,28%
+
+|Verschlossene Tur
+|link:{issues-base}229[#229]
+|1,39%
+
+|Fehler Im Testsystem Nachvollziehen
+|link:{issues-base}167[#167]
+|33,33%
+
+|Treffen 2025-07-02
+|link:{issues-base}126[#126]
+|12,50%
+
+|Treffen 2025-07-03
+|link:{issues-base}127[#127]
+|18,06%
+|===
+
+
+== Kevin Viehweger (Developer)
+
+Erfasster Zeitaufwand: 10h 30m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Lesen
+|link:{issues-base}140[#140]
+|2,38%
+
+|Lesen Und Kommentieren
+|link:{issues-base}141[#141]
+|3,17%
+
+|Besprechung Video
+|link:{issues-base}275[#275]
+|7,14%
+
+|Grobkonzept Video
+|link:{issues-base}275[#275]
+|9,52%
+
+|Vervollstandigen
+|link:{issues-base}281[#281]
+|2,38%
+
+|Meeting
+|link:{issues-base}126[#126]
+|30,95%
+
+|Updated To Latest Version
+|link:{issues-base}275[#275]
+|1,59%
+
+|Feinkonzept
+|link:{issues-base}282[#282]
+|38,10%
+
+|Vorbereitung Video
+|link:{issues-base}275[#275]
+|4,76%
+|===
+
+
+== Julia Liese (Developer)
+
+Erfasster Zeitaufwand: 20h 0m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Protokoll '2025-06-26' Schreiben
+|link:{issues-base}141[#141]
+|0,83%
+
+|Brainstorm Und Stichpunkte Sammeln
+|link:{issues-base}276[#276]
+|5,00%
+
+|Treffen 2025-07-02
+|link:{issues-base}126[#126]
+|10,00%
+
+|Issues Schatzen
+|link:{issues-base}205[#205]
+|1,67%
+
+|Issues Schatzen Round2
+|link:{issues-base}205[#205]
+|2,08%
+
+|Review
+|link:{issues-base}167[#167], link:{issues-base}231[#231], link:{issues-base}245[#245], link:{issues-base}269[#269], link:{issues-base}270[#270], link:{issues-base}286[#286], link:{issues-base}291[#291]
+|19,58%
+
+|Meeting
+|link:{issues-base}127[#127], link:{issues-base}128[#128]
+|32,50%
+
+|Grober Plan Fur Die Umsetzung Des Videos
+|link:{issues-base}275[#275]
+|0,42%
+
+|Fragenkatalog Erstellen
+|link:{issues-base}288[#288]
+|4,17%
+
+|Issue Setup
+|link:{issues-base}283[#283]
+|0,83%
+
+|Grober Plan Fur Die Umsetzung Des Posters
+|link:{issues-base}276[#276]
+|7,50%
+
+|Json Format
+|link:{issues-base}288[#288]
+|2,50%
+
+|Rebase To Get Changes From Other Branch
+|link:{issues-base}288[#288]
+|1,25%
+
+|Request Changes
+|link:{issues-base}288[#288]
+|1,25%
+
+|Anlegen Issue Struktur
+|link:{issues-base}284[#284]
+|0,83%
+
+|Rebase
+|link:{issues-base}288[#288]
+|0,83%
+
+|Suggestions
+|link:{issues-base}288[#288]
+|0,83%
+
+|Issues Schatzen Round3
+|link:{issues-base}205[#205]
+|1,25%
+
+|Fragen Fur Fall "Umzugsaufforderung"
+|link:{issues-base}288[#288]
+|0,83%
+
+|Issue Erstellung
+|link:{issues-base}298[#298]
+|0,83%
+
+|Zusammentragen Logos, Anlegen Von Indesign Dokument, Schriftauswahl, Absatzformate Erstellen
+|link:{issues-base}298[#298]
+|5,00%
+|===
+
+
+== Judith Schmiedchen (Developer)
+
+Erfasster Zeitaufwand: 36h 10m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Recherche
+|link:{issues-base}234[#234]
+|2,76%
+
+|Kompatibilitat Testen
+|link:{issues-base}234[#234]
+|1,38%
+
+|Doku
+|link:{issues-base}234[#234]
+|1,84%
+
+|Issue Haukievaluation + Mr Erstellen
+|link:{issues-base}241[#241]
+|0,23%
+
+|Erster Entwurf
+|link:{issues-base}241[#241]
+|12,44%
+
+|Meetings
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}127[#127]
+|31,11%
+
+|Beschreibung Bearbeiten + Mr Erstellen
+|link:{issues-base}275[#275]
+|0,46%
+
+|Besprechung Video
+|link:{issues-base}275[#275]
+|4,84%
+
+|Protokoll
+|link:{issues-base}141[#141], link:{issues-base}275[#275]
+|8,29%
+
+|Verschlossene Tur
+|link:{issues-base}229[#229]
+|0,69%
+
+|Formulierung Nachricht
+|link:{issues-base}275[#275]
+|0,69%
+
+|Pageload Implementieren
+|link:{issues-base}241[#241]
+|2,30%
+
+|Besseres Styling
+|link:{issues-base}241[#241]
+|0,92%
+
+|Issue Erstellen
+|link:{issues-base}281[#281], link:{issues-base}292[#292]
+|1,15%
+
+|Vorbereitung
+|link:{issues-base}281[#281]
+|0,69%
+
+|Grobkonzept Video
+|link:{issues-base}275[#275]
+|6,91%
+
+|Grober Plan Fur Die Umsetzung Des Videos
+|link:{issues-base}275[#275]
+|0,69%
+
+|Submit Button
+|link:{issues-base}241[#241]
+|5,53%
+
+|Feinkonzept
+|link:{issues-base}282[#282]
+|0,92%
+
+|Bauchbinde Erstellen
+|link:{issues-base}292[#292]
+|0,92%
+
+|Dispo Schreiben
+|link:{issues-base}282[#282]
+|2,76%
+
+|Tailwind Einsetzen
+|link:{issues-base}241[#241]
+|6,91%
+
+|Dreh
+|link:{issues-base}282[#282]
+|5,53%
+|===
+
+
+== Mohammed Ahmed Ali Omar (Developer)
+
+Erfasster Zeitaufwand: 5h 45m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Treffen 2025-06-25
+|link:{issues-base}124[#124]
+|52,17%
+
+|Treffen 2025-06-26
+|link:{issues-base}125[#125]
+|47,83%
+|===
+
+
+== Daniel Kretschmer (Scrum Master)
+
+Erfasster Zeitaufwand: 46h 55m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Epics Und User Stories Anlegen
+|link:{issues-base}205[#205], link:{issues-base}247[#247]
+|7,64%
+
+|Recherchen
+|link:{issues-base}160[#160]
+|0,18%
+
+|Organisation
+|link:{issues-base}242[#242], link:{issues-base}246[#246], link:{issues-base}247[#247], link:{issues-base}257[#257]
+|3,91%
+
+|Abgaben
+|link:{issues-base}250[#250]
+|0,18%
+
+|Meeting Vorbereitung
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}128[#128]
+|18,12%
+
+|Reviews
+|link:{issues-base}140[#140], link:{issues-base}141[#141], link:{issues-base}142[#142], link:{issues-base}143[#143], link:{issues-base}176[#176], link:{issues-base}182[#182], link:{issues-base}231[#231], link:{issues-base}237[#237], link:{issues-base}245[#245], link:{issues-base}265[#265], link:{issues-base}269[#269], link:{issues-base}275[#275], link:{issues-base}298[#298]
+|15,10%
+
+|Meetings
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}127[#127], link:{issues-base}128[#128]
+|30,91%
+
+|Meeting Nachbereitung
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}128[#128]
+|12,79%
+
+|Warten Vor Verschlossener Tur
+|link:{issues-base}229[#229]
+|0,53%
+
+|Review
+|link:{issues-base}140[#140]
+|2,13%
+
+|Konsultationen
+|link:{issues-base}279[#279]
+|2,66%
+
+|Konventionen
+|link:{issues-base}293[#293]
+|4,26%
+
+|Konsultation
+|link:{issues-base}299[#299]
+|1,60%
+|===
+
+
+== Benjamin Klopf (Developer)
+
+Erfasster Zeitaufwand: 11h 5m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Meeting
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}127[#127]
+|81,20%
+
+|Review
+|link:{issues-base}275[#275], link:{issues-base}281[#281], link:{issues-base}286[#286], link:{issues-base}288[#288], link:{issues-base}290[#290]
+|18,80%
+|===
+
+
+== Matthes Boettcher (Developer)
+
+Erfasster Zeitaufwand: 14h 55m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Repositories In Readme Verlinken
+|link:{issues-base}245[#245]
+|2,23%
+
+|Treffen 2025-06-25
+|link:{issues-base}124[#124]
+|23,46%
+
+|Protokoll '2025-06-25' Schreiben
+|link:{issues-base}140[#140]
+|2,79%
+
+|Verschlossene Tur
+|link:{issues-base}229[#229]
+|1,68%
+
+|Besprechung Video
+|link:{issues-base}275[#275]
+|5,03%
+
+|Treffen 2025-06-26
+|link:{issues-base}125[#125]
+|18,44%
+
+|Feinkonzept Fur Videodreh
+|link:{issues-base}282[#282]
+|2,79%
+
+|Treffen 2025-07-02
+|link:{issues-base}126[#126]
+|13,41%
+
+|Technikliste Fur Den Videodreh Erstellen
+|link:{issues-base}281[#281]
+|3,35%
+
+|Grober Plan Fur Die Umsetzung Des Videos
+|link:{issues-base}275[#275]
+|10,06%
+
+|Dreh
+|link:{issues-base}282[#282]
+|13,41%
+
+|Equipment Vorbereitung
+|link:{issues-base}282[#282]
+|3,35%
+|===
+
+
+== Ramón Hinke (Developer)
+
+Erfasster Zeitaufwand: 0h 0m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+
+|===
+
+
+== Parnian Hajian (Developer)
+
+Erfasster Zeitaufwand: 19h 10m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Meeting
+|link:{issues-base}124[#124], link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}127[#127]
+|67,83%
+
+|Protokoll
+|link:{issues-base}140[#140]
+|10,43%
+
+|Grobarchitektur Uberarbeitet
+|link:{issues-base}231[#231]
+|7,83%
+
+|Review
+|link:{issues-base}142[#142], link:{issues-base}275[#275], link:{issues-base}281[#281]
+|6,09%
+
+|Einarbeitung
+|link:{issues-base}262[#262]
+|7,83%
+|===
+
+
+== Florian Wolf (Product Owner)
+
+Erfasster Zeitaufwand: 53h 3m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Diskussion Und Zeitschatzung
+|link:{issues-base}167[#167]
+|0,16%
+
+|Zeitschatzung
+|link:{issues-base}168[#168], link:{issues-base}175[#175], link:{issues-base}176[#176], link:{issues-base}205[#205], link:{issues-base}231[#231], link:{issues-base}234[#234], link:{issues-base}236[#236], link:{issues-base}237[#237], link:{issues-base}238[#238], link:{issues-base}239[#239], link:{issues-base}240[#240], link:{issues-base}241[#241]
+|1,51%
+
+|Issue Erstellen
+|link:{issues-base}265[#265], link:{issues-base}266[#266], link:{issues-base}267[#267]
+|0,94%
+
+|Issue Bearbeiten
+|link:{issues-base}265[#265]
+|0,16%
+
+|Meetings
+|link:{issues-base}124[#124]
+|6,60%
+
+|Meeting Nachbereitung
+|link:{issues-base}124[#124], link:{issues-base}126[#126]
+|5,18%
+
+|Meeting Vorbereitung
+|link:{issues-base}125[#125], link:{issues-base}126[#126], link:{issues-base}127[#127], link:{issues-base}128[#128]
+|8,48%
+
+|Kontakt Sponsor
+|link:{issues-base}256[#256], link:{issues-base}275[#275], link:{issues-base}277[#277]
+|1,26%
+
+|Epics Und User Stories Anlegen
+|link:{issues-base}205[#205]
+|3,77%
+
+|Entwicklung Labor
+|link:{issues-base}176[#176], link:{issues-base}291[#291]
+|52,78%
+
+|Warten Vor Tur
+|link:{issues-base}229[#229]
+|0,47%
+
+|Diskussion
+|link:{issues-base}172[#172], link:{issues-base}270[#270], link:{issues-base}274[#274], link:{issues-base}275[#275], link:{issues-base}283[#283]
+|1,26%
+
+|Meeting
+|link:{issues-base}126[#126], link:{issues-base}127[#127]
+|9,90%
+
+|Konsultation
+|link:{issues-base}279[#279]
+|2,36%
+
+|Erstellung Uml-Diagramme
+|link:{issues-base}268[#268]
+|0,94%
+
+|Review
+|link:{issues-base}270[#270], link:{issues-base}278[#278], link:{issues-base}280[#280]
+|2,36%
+
+|Videodreh
+|link:{issues-base}282[#282]
+|1,89%
+|===
+
+
+== Mose Schmiedel (Technical Lead)
+
+Erfasster Zeitaufwand: 22h 25m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Review
+|link:{issues-base}234[#234], link:{issues-base}237[#237], link:{issues-base}238[#238], link:{issues-base}241[#241], link:{issues-base}269[#269]
+|14,50%
+
+|Meeting Vorbereitung
+|link:{issues-base}125[#125]
+|4,46%
+
+|Meeting
+|link:{issues-base}124[#124], link:{issues-base}126[#126], link:{issues-base}127[#127], link:{issues-base}128[#128]
+|53,53%
+
+|Meeting Nachbereitung
+|link:{issues-base}124[#124], link:{issues-base}128[#128]
+|7,81%
+
+|Port Probleme Fixen
+|link:{issues-base}267[#267]
+|2,23%
+
+|Htwk Server Debugging
+|link:{issues-base}267[#267]
+|4,46%
+
+|Debugging Refactor Svelte 4 Zu Svelte 5
+|link:{issues-base}241[#241]
+|0,74%
+
+|Konsultation
+|link:{issues-base}279[#279]
+|5,58%
+
+|Issues Verfeinern
+|link:{issues-base}205[#205]
+|0,74%
+
+|Issues Schatzen
+|link:{issues-base}205[#205]
+|1,49%
+
+|Implementierung
+|link:{issues-base}6[#6]
+|1,49%
+
+|Poster
+|link:{issues-base}298[#298]
+|2,23%
+
+|Issue Erstellen
+|link:{issues-base}301[#301], link:{issues-base}302[#302]
+|0,74%
+|===
+
+
+== Ahmad Al Khatib (Developer)
+
+Erfasster Zeitaufwand: 2h 55m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+|Fragen Fur Fall "Kostenlose" Wertmarken
+|link:{issues-base}286[#286]
+|91,43%
+
+|Fragen Fur Fall "Burgergeld Eingestellt Wegen Bewilligter Erwerbsminderungsrente"
+|link:{issues-base}290[#290]
+|8,57%
+|===
+
+
+== Máté Károly Varadi (Developer)
+
+Erfasster Zeitaufwand: 0h 0m
+
+[cols="3*"]
+|===
+|Thema |Issues |Prozentangabe
+
+
+|===
+

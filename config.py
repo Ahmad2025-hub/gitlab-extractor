@@ -69,6 +69,16 @@ def parse_cli_args(args) -> argparse.Namespace:
         help="Controls how the timelogs are grouped. Possible values: 'issue', 'summary'. Default is 'issue'.",
         default="issue",
     )
+    p.add_argument(
+        "--role",
+        action="store",
+        help="Role of the team member (used for sprint report export).",
+    )
+    p.add_argument(
+        "--output",
+        action="store",
+        help="Path to the output .adoc file (for sprint report export).",
+    )
     return p.parse_args(args)
 
 
