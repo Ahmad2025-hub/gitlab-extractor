@@ -1,4 +1,8 @@
 
+# Stelle sicher, dass UTF-8 verwendet wird
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+
 # Verifies that the GitLab Personal Access Token is set as an environment variable.
 #
 # Required:
@@ -42,7 +46,7 @@ declare -A MEMBERS=(
   [florian.wolf.1]="Florian Wolf|Product Owner"
   [mose.schmiedel]="Mose Schmiedel|Technical Lead"
   [parnian.hajian]="Parnian Hajian|Developer"
-  [matthes.boettcher]="Matthes Boettcher|Developer"
+  [matthes.boettcher]="Matthes Böttcher|Developer"
   [kevin.viehweger]="Kevin Viehweger|Developer"
   [julia.liese]="Julia Liese|Developer"
   [jakob.glueck]="Jakob Glück|Developer"
@@ -80,7 +84,7 @@ for USERNAME in "${!MEMBERS[@]}"; do
     > temp_output.adoc
 
   if grep -q "Recorded time effort" temp_output.adoc || grep -q "Erfasster Zeitaufwand" temp_output.adoc; then
-    echo -e "\n== $DISPLAY_NAME\n" >> "$REPORT_FILE"
+    echo -e "== $DISPLAY_NAME\n" >> "$REPORT_FILE"
     cat temp_output.adoc >> "$REPORT_FILE"
     echo "" >> "$REPORT_FILE"
   else

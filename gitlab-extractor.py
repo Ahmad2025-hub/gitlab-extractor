@@ -4,6 +4,9 @@ from timelog import TimelogData
 from merge_request import MergeRequestData
 import sys
 
+# Ensure that stdout uses UTF-8 encoding (needed for proper display of Unicode characters like ä, ö, ü)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 def main():
     args = parse_cli_args(sys.argv[1:])
@@ -21,7 +24,7 @@ def main():
                 end_date=args.end_date,
                 username=args.username,
             )
-
+                
             timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
 
             if args.group_by in ["issue", "issues", "Issue", "Issues"]:
