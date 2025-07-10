@@ -200,7 +200,6 @@ class TimelogData:
 
         return report_lines, total_time
 
-
     def summarize_by_summary(self):
         """
         Summarizes time logs per summary and returns them in a readable format.
@@ -227,7 +226,7 @@ class TimelogData:
                 summary = normalize_summary(raw_summary)
 
                 if not summary:
-                # Try labels first
+                    # Try labels first
                     labels = timelog["issue"].get("labels", [])
                     summary = extract_topic_from_labels(labels)
 
@@ -294,6 +293,7 @@ class TimelogData:
 
         return report_lines, total_time
 
+
 DEFAULT_TOPICS = {
     "Meetings",
     "Meeting Vorbereitung",
@@ -312,6 +312,7 @@ DEFAULT_TOPICS = {
     "Kommunikation",
 }
 
+
 def match_topic_from_title(title: str) -> Optional[str]:
     """
     Try to match a known topic from issue title.
@@ -322,6 +323,7 @@ def match_topic_from_title(title: str) -> Optional[str]:
             return topic
     return None
 
+
 def extract_topic_from_labels(labels: list[str]) -> Optional[str]:
     """
     Extracts a valid standard topic from labels if available.
@@ -330,6 +332,7 @@ def extract_topic_from_labels(labels: list[str]) -> Optional[str]:
         if normalize_summary(label) in DEFAULT_TOPICS:
             return normalize_summary(label)
     return None
+
 
 def normalize_summary(text: str) -> str:
     """
@@ -343,6 +346,7 @@ def normalize_summary(text: str) -> str:
     """
     text = text.strip().capitalize()
     return text
+
 
 class Time:
     """
