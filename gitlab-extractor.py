@@ -23,7 +23,9 @@ def main():
             sprint_starts = ["2025-04-26", "2025-05-24", "2025-06-21"]
             sprint_ends = ["2025-05-25", "2025-06-20", "2025-07-18"]
 
-            print("Name," + ",".join(f"Sprint{i+1}" for i in range(len(sprint_starts))))
+            print(
+                "Name," + ",".join(f"Sprint{i + 1}" for i in range(len(sprint_starts)))
+            )
 
             for username in usernames:
                 sprint_times = []
@@ -49,7 +51,9 @@ def main():
 
                     sprint_times.append(total_time)
 
-                print(f"{username}, {','.join(str(sprint_time) for sprint_time in sprint_times)}")
+                print(
+                    f"{username}, {','.join(str(sprint_time) for sprint_time in sprint_times)}"
+                )
 
             return
 
