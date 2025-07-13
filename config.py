@@ -69,6 +69,17 @@ def parse_cli_args(args) -> argparse.Namespace:
         help="Controls how the timelogs are grouped. Possible values: 'issue', 'summary'. Default is 'issue'.",
         default="issue",
     )
+    p.add_argument(
+        "--overview",
+        action="store_true",
+        help="Print an overview of the timelogs instead of detailed report.",
+    )
+    p.add_argument(
+        "-ul",
+        "--user-list",
+        action="store",
+        help="Only query for timelogs for users in this file.",
+    )
     return p.parse_args(args)
 
 

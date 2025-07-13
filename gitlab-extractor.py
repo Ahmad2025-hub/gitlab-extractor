@@ -12,6 +12,51 @@ def main():
         access_token = get_access_token(args)
         api = API(access_token=access_token)
 
+        if args.overview:
+            usernames = []
+            if args.user_list:
+                with open(args.user_list, "r") as f:
+                    usernames = [line.strip() for line in f if line.strip()]
+            elif args.username:
+                usernames = [args.username] if args.username else []
+
+            sprint_starts = ["2025-04-26", "2025-05-24", "2025-06-21"]
+            sprint_ends = ["2025-05-25", "2025-06-20", "2025-07-18"]
+
+            print(
+                "Name," + ",".join(f"Sprint{i + 1}" for i in range(len(sprint_starts)))
+            )
+
+            for username in usernames:
+                sprint_times = []
+                report_lines = []
+                total_time = 0
+                for i in range(len(sprint_starts)):
+                    timelogs = TimelogData(
+                        api
+                    )  # Create a new TimelogData object for each user
+                    timelogs.query(
+                        group=args.group,
+                        start_date=sprint_starts[i],
+                        end_date=sprint_ends[i],
+                        username=username,
+                    )
+
+                    timelogs.ignored_ids(["150"])  # Example of an issue ID to ignore
+
+                    if args.group_by in ["issue", "issues", "Issue", "Issues"]:
+                        report_lines, total_time = timelogs.summarize_by_issue()
+                    elif args.group_by in ["summary", "Summary"]:
+                        report_lines, total_time = timelogs.summarize_by_summary()
+
+                    sprint_times.append(total_time)
+
+                print(
+                    f"{username}, {','.join(str(sprint_time) for sprint_time in sprint_times)}"
+                )
+
+            return
+
         if args.api_type in ["timelog", "timelogs"]:
             timelogs = TimelogData(api)
 
