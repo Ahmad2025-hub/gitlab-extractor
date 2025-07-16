@@ -1,36 +1,21 @@
-
-# Stelle sicher, dass UTF-8 verwendet wird
+# Ensure UTF-8 encoding
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 
-# Verifies that the GitLab Personal Access Token is set as an environment variable.
-#
-# Required:
-#   GITLAB_EXTRACTOR_TOKEN: Token with at least 'read_api' scope.
-#
-#   Exits the script if the token is not provided.
-
+# Check if the GitLab token is set
 if [ -z "$GITLAB_EXTRACTOR_TOKEN" ]; then
-  echo " Please set the environment variable GITLAB_EXTRACTOR_TOKEN first."
+  echo "Please set the environment variable GITLAB_EXTRACTOR_TOKEN."
   exit 1
 fi
 
-# Configuration for the report:
-#  GROUP:        The GitLab group full path
-#  START_DATE:   Start of the sprint time range
-#  END_DATE:     End of the sprint time range
-#  REPORT_FILE:  Path to the final sprint report output file
-
+# Configuration
 GROUP="projekt2025-h-hauk-betreuungsintelligenz"
 START_DATE="2025-06-21"
 END_DATE="2025-07-18"
 REPORT_FILE="Projektabrechnung/sprint3-Projektbericht.adoc"
+USER_LIST_FILE="user_list.txt"
 
-# Writes the header section for the AsciiDoc sprint report
-# Includes:
-#   - Issue base path for link generation
-#   - Title and Table of Contents configuration
-
+# Write AsciiDoc header
 echo ":issues-base: ../../issues/" > "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 echo "= Projektbericht 3. Sprint" >> "$REPORT_FILE"
@@ -38,9 +23,7 @@ echo ":toc:" >> "$REPORT_FILE"
 echo ":toc-title:" >> "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 
-# Defines GitLab usernames and their roles within the team.
-# Format: [username]="Full Name (Role)"
-
+# GitLab users and roles
 declare -A MEMBERS=(
   [daniel.kretschmer]="Daniel Kretschmer|Scrum Master"
   [florian.wolf.1]="Florian Wolf|Product Owner"
@@ -61,18 +44,17 @@ declare -A MEMBERS=(
   [mate_karoly.varadi]="Máté Károly Varadi|Developer"
 )
 
-# Iterates through all team members and generates individual timelog reports
-# For each user:
-#   - Executes the GitLab timelog extractor
-#   - Filters timelogs by username and date range
-#   - Groups by summary
-#   - Writes result to temporary output file
-#   - Appends it to the report only if data is available
+# 1. Generate user_list.txt
+> "$USER_LIST_FILE"
+for USERNAME in "${!MEMBERS[@]}"; do
+  echo "$USERNAME" >> "$USER_LIST_FILE"
+done
 
+# 2. Generate individual reports
 for USERNAME in "${!MEMBERS[@]}"; do
   IFS='|' read -r FULL_NAME ROLE <<< "${MEMBERS[$USERNAME]}"
   DISPLAY_NAME="$FULL_NAME ($ROLE)"
-  echo "Generating report for $DISPLAY_NAME..."
+  echo "Generating report for $DISPLAY_NAME ..."
 
   uv run gitlab-extractor.py timelogs \
     --group "$GROUP" \
@@ -83,15 +65,34 @@ for USERNAME in "${!MEMBERS[@]}"; do
     --access-token "$GITLAB_EXTRACTOR_TOKEN" \
     > temp_output.adoc
 
-  if grep -q "Recorded time effort" temp_output.adoc || grep -q "Erfasster Zeitaufwand" temp_output.adoc; then
+  if grep -q "Erfasster Zeitaufwand" temp_output.adoc; then
     echo -e "== $DISPLAY_NAME\n" >> "$REPORT_FILE"
     cat temp_output.adoc >> "$REPORT_FILE"
     echo "" >> "$REPORT_FILE"
   else
-    echo " No timelog data for $DISPLAY_NAME or request failed."
+    echo "No data found for $DISPLAY_NAME or request failed."
   fi
 done
 
-# Clean up temp file
 rm -f temp_output.adoc
-echo " Sprint 3 report written to: $REPORT_FILE"
+
+# 3. Generate Overview.csv for diagram
+echo "Generating overview for diagram..."
+uv run gitlab-extractor.py \
+  --overview \
+  --group "$GROUP" \
+  --user-list "$USER_LIST_FILE" \
+  --group-by summary \
+  --access-token "$GITLAB_EXTRACTOR_TOKEN"
+
+# 4. Create diagram
+uv python diagram.py
+
+# 5. Embed diagram in report
+echo "" >> "$REPORT_FILE"
+echo "== Zeitaufwand im Vergleich" >> "$REPORT_FILE"
+echo "" >> "$REPORT_FILE"
+echo "image::Zeitaufwand.png[width=800,align=center]" >> "$REPORT_FILE"
+
+echo "Sprintbericht geschrieben: $REPORT_FILE"
+echo "Diagramm gespeichert als: Zeitaufwand.png"

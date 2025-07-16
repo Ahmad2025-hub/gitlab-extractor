@@ -70,6 +70,16 @@ def parse_cli_args(args) -> argparse.Namespace:
         default="issue",
     )
     p.add_argument(
+    "--user-list",
+    type=str,
+    help="Pfad zu einer Datei mit GitLab-Usernamen (jeweils eine Zeile).",
+    )
+    p.add_argument(
+        "--overview",
+        action="store_true",
+        help="Print an overview of the timelogs instead of detailed report.",
+    )
+    p.add_argument(
         "--role",
         action="store",
         help="Role of the team member (used for sprint report export).",
