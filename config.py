@@ -70,9 +70,9 @@ def parse_cli_args(args) -> argparse.Namespace:
         default="issue",
     )
     p.add_argument(
-    "--user-list",
-    type=str,
-    help="Pfad zu einer Datei mit GitLab-Usernamen (jeweils eine Zeile).",
+        "--user-list",
+        type=str,
+        help="Pfad zu einer Datei mit GitLab-Usernamen (jeweils eine Zeile).",
     )
     p.add_argument(
         "--overview",

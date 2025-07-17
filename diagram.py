@@ -15,7 +15,9 @@ df = pd.read_csv("Overview.csv")
 # Ensure all required columns are present
 required_columns = {"Name", "Sprint1", "Sprint2", "Sprint3"}
 if not required_columns.issubset(df.columns):
-    print(f"Error: 'Overview.csv' does not contain all required columns: {required_columns}")
+    print(
+        f"Error: 'Overview.csv' does not contain all required columns: {required_columns}"
+    )
     sys.exit(1)
 
 # Normalize usernames by replacing underscores and capitalizing first names
@@ -40,7 +42,11 @@ colors = ["#BCDCC4", "#54A066", "#23242F"]
 
 # Create horizontal stacked bar chart
 ax = df.plot.barh(
-    y=["Sprint1", "Sprint2", "Sprint3"], x="Name", stacked=True, legend=True, color=colors
+    y=["Sprint1", "Sprint2", "Sprint3"],
+    x="Name",
+    stacked=True,
+    legend=True,
+    color=colors,
 )
 ax.xaxis.set_major_locator(ticker.MultipleLocator(40))
 ax.xaxis.set_minor_locator(ticker.MultipleLocator(20))
