@@ -29,35 +29,36 @@ echo ":toc-title:" >> "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 
 # GitLab users and roles
-declare -A MEMBERS=(
-  [daniel.kretschmer]="Daniel Kretschmer|Scrum Master"
-  [florian.wolf.1]="Florian Wolf|Product Owner"
-  [mose.schmiedel]="Mose Schmiedel|Technical Lead"
-  [parnian.hajian]="Parnian Hajian|Developer"
-  [matthes.boettcher]="Matthes Böttcher|Developer"
-  [kevin.viehweger]="Kevin Viehweger|Developer"
-  [julia.liese]="Julia Liese|Developer"
-  [jakob.glueck]="Jakob Glück|Developer"
-  [ramon.hinke]="Ramón Hinke|Developer"
-  [wanda.silberhorn]="Wanda Silberhorn|Developer"
-  [benjamin.klopf]="Benjamin Klopf|Developer"
-  [jonas.schwabe]="Jonas Schwabe|Developer"
-  [mohammed_ahmed_ali.omar]="Mohammed Ahmed Ali Omar|Developer"
-  [ahmad.al_khatib]="Ahmad Al Khatib|Developer"
-  [judith.schmiedchen]="Judith Schmiedchen|Developer"
-  [yannick.poitzsch]="Yannick Poitzsch|Developer"
-  [mate_karoly.varadi]="Máté Károly Varadi|Developer"
+MEMBERS=(
+  "daniel.kretschmer|Daniel Kretschmer|Scrum Master"
+  "florian.wolf.1|Florian Wolf|Product Owner"
+  "mose.schmiedel|Mose Schmiedel|Technical Lead"
+  "parnian.hajian|Parnian Hajian|Developer"
+  "matthes.boettcher|Matthes Böttcher|Developer"
+  "kevin.viehweger|Kevin Viehweger|Developer"
+  "julia.liese|Julia Liese|Developer"
+  "jakob.glueck|Jakob Glück|Developer"
+  "ramon.hinke|Ramón Hinke|Developer"
+  "wanda.silberhorn|Wanda Silberhorn|Developer"
+  "benjamin.klopf|Benjamin Klopf|Developer"
+  "jonas.schwabe|Jonas Schwabe|Developer"
+  "mohammed_ahmed_ali.omar|Mohammed Ahmed Ali Omar|Developer"
+  "ahmad.al_khatib|Ahmad Al Khatib|Developer"
+  "judith.schmiedchen|Judith Schmiedchen|Developer"
+  "yannick.poitzsch|Yannick Poitzsch|Developer"
+  "mate_karoly.varadi|Máté Károly Varadi|Developer"
 )
 
 # 1. Generate user_list.txt
 > "$USER_LIST_FILE"
-for USERNAME in "${!MEMBERS[@]}"; do
+for ENTRY in "${MEMBERS[@]}"; do
+  IFS='|' read -r USERNAME FULL_NAME ROLE <<< "$ENTRY"
   echo "$USERNAME" >> "$USER_LIST_FILE"
 done
 
 # 2. Generate individual reports
-for USERNAME in "${!MEMBERS[@]}"; do
-  IFS='|' read -r FULL_NAME ROLE <<< "${MEMBERS[$USERNAME]}"
+for ENTRY in "${MEMBERS[@]}"; do
+  IFS='|' read -r USERNAME FULL_NAME ROLE <<< "$ENTRY"
   DISPLAY_NAME="$FULL_NAME ($ROLE)"
   echo "Generating report for $DISPLAY_NAME ..."
 
