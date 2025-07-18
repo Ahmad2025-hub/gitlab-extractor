@@ -17,7 +17,7 @@ pip install -r requirements.txt || { echo "Failed to install dependencies"; exit
 GROUP="projekt2025-h-hauk-betreuungsintelligenz"
 START_DATE="2025-06-21"
 END_DATE="2025-07-18"
-REPORT_FILE="Projektabrechnung/sprint3-Projektbericht.adoc"
+REPORT_FILE="sprint3-Projektbericht.adoc"
 USER_LIST_FILE="user_list.txt"
 
 # Write AsciiDoc header
