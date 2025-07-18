@@ -1,0 +1,4 @@
+pandas>=2.0
+matplotlib>=3.7
+gql>=3.4
+requests>=2.30
