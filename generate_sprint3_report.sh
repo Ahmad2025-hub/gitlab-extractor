@@ -93,7 +93,7 @@ uv run gitlab-extractor.py \
 
 # 4. Create diagram
 echo "Generating diagram..."
-python diagram.py
+uv run diagram.py
 
 # 5. Embed diagram in report
 echo "" >> "$REPORT_FILE"
