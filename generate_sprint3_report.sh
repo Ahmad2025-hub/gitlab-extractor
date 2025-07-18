@@ -86,7 +86,8 @@ uv run gitlab-extractor.py \
   --access-token "$GITLAB_EXTRACTOR_TOKEN"
 
 # 4. Create diagram
-uv python diagram.py
+echo "Generating diagram..."
+python3 diagram.py
 
 # 5. Embed diagram in report
 echo "" >> "$REPORT_FILE"
