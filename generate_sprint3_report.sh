@@ -98,7 +98,7 @@ python diagram.py
 echo "" >> "$REPORT_FILE"
 echo "== Zeitaufwand im Vergleich" >> "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
-echo "image::Projektabrechnung/Zeitaufwand.png[width=800,align=center]" >> "$REPORT_FILE"
+echo image::Zeitaufwand.png[width=800,align=center]" >> "$REPORT_FILE"
 
 echo "Sprintbericht geschrieben: $REPORT_FILE"
 echo "Diagramm gespeichert als: Zeitaufwand.png"
