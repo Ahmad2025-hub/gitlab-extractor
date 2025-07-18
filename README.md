@@ -8,7 +8,11 @@ A command-line tool for querying the [GitLab GraphQL API](https://docs.gitlab.co
   * **Filtering:** Filter timelogs by:
       * **Username:** Extract timelogs only for a specific user.
       * **Date Range:** Specify a start and end date to narrow down timelogs.
-
+      * **Group:** Target a specific GitLab group using `--group`
+  * **Sprint Reporting:**
+      * Aggregated user statistics across multiple sprints
+      * Generates `Overview.csv` and `Zeitaufwand.png` chart
+      * Automated `.adoc` report creation via shell script
 -----
 
 ## 📦 Installation
@@ -33,6 +37,31 @@ This project uses `uv` for dependency management, which is a fast Python package
     git clone https://gitlab.dit.htwk-leipzig.de/mose.schmiedel/gitlab-extractor.git
     cd gitlab-extractor
     ```
+
+-----
+
+## 📋 Requirements
+
+- **Python 3.10+** is required.
+- Main dependencies:
+  - `pandas >= 2.0`
+  - `matplotlib >= 3.7`
+  - `aiohttp >= 3.11.18`
+  - `gql >= 3.5.3`
+  - `pytest >= 8.4.0`
+  - `requests >= 2.30`
+
+Dependencies are automatically installed via:
+
+```bash
+uv pip install -r requirements.txt
+```
+
+or
+
+```bash
+pip install -r requirements.txt
+```
 
 -----
 
@@ -106,6 +135,65 @@ uv run gitlab-extractor.py \
 ```
 
 Replace `your_personal_access_token` and `"group_name"` with your actual token and group name.
+
+-----
+
+## ➕ Additional Features
+
+### New CLI Options
+
+| Argument         | Description                                     |
+|------------------|-------------------------------------------------|
+| `--user-list`    | File containing usernames (one per line)        |
+| `--overview`     | Generate sprint overview as `Overview.csv`      |
+| `--group-by`     | Output format: `issue` (default) or `summary`   |
+| `--output`       | Output file path for sprint report              |
+| `--role`         | Developer role for report generation            |
+
+-----
+
+## 📊 Overview Report
+
+Generate a CSV file with tracked time per user and sprint:
+
+```bash
+uv run gitlab-extractor.py --overview \
+  --group "group_name" \
+  --user-list user_list.txt \
+  --group-by summary
+```
+
+This creates `Overview.csv`.
+
+-----
+
+## 📈 Create a Diagram
+
+Use the following command to generate a horizontal bar chart:
+
+```bash
+python diagram.py
+```
+
+This will generate a file `Zeitaufwand.png`.
+
+-----
+
+## 🧾 Generate Sprint Report
+
+Run the provided automation script to generate a complete report:
+
+```bash
+./generate_sprint3_report.sh
+```
+
+This script will:
+
+- Create `user_list.txt` from a predefined list
+- Extract timelogs per member
+- Generate an overview table
+- Create a chart (`Zeitaufwand.png`)
+- Generate `sprint3-Projektbericht.adoc` including all content
 
 -----
 
