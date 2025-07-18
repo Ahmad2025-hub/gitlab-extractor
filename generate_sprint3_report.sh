@@ -8,11 +8,6 @@ if [ -z "$GITLAB_EXTRACTOR_TOKEN" ]; then
   exit 1
 fi
 
-# Install Python dependencies
-echo "Installing dependencies from requirements.txt..."
-pip install --upgrade pip
-pip install -r requirements.txt || { echo "Failed to install dependencies"; exit 1; }
-
 # Configuration
 GROUP="projekt2025-h-hauk-betreuungsintelligenz"
 START_DATE="2025-06-21"
